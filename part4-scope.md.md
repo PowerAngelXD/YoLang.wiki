@@ -4,9 +4,13 @@
 \
 在Yolang中，有作用域的概念，但是在这之前，我们将以源码来分析一下Yolang的Value，Scope和Space系统\
 如下：
-![](https://github.com/PowerAngelXD/YoLang/tree/master/docs/img/value.png)\
-![](https://github.com/PowerAngelXD/YoLang/tree/master/docs/img/scope.png)\
+
+![](https://github.com/PowerAngelXD/YoLang/tree/master/docs/img/value.png)
+
+![](https://github.com/PowerAngelXD/YoLang/tree/master/docs/img/scope.png)
+
 ![](https://github.com/PowerAngelXD/YoLang/tree/master/docs/img/space.png)
+
 如上三图，我们将从Value开始分析\
 可以从图一清晰地看出Value的实现：以多个类型的值为基础，后面跟上的是三个不同复合类型的值：ref，list（在list-like-struct类型时与list共用）与struct；同时每个Value的存储是以图中的typeUnit进行存储，这是一个结构体，定义如下：
 ![](https://github.com/PowerAngelXD/YoLang/tree/master/docs/img/type.png)
