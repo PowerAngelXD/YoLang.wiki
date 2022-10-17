@@ -4,18 +4,18 @@
 \
 在Yolang中，有作用域的概念，但是在这之前，我们将以源码来分析一下Yolang的Value，Scope和Space系统\
 如下：
-![](img/value.png)\
-![](img/scope.png)\
-![](img/space.png)
+![](https://github.com/PowerAngelXD/YoLang/tree/master/docs/img/value.png)\
+![](https://github.com/PowerAngelXD/YoLang/tree/master/docs/img/scope.png)\
+![](https://github.com/PowerAngelXD/YoLang/tree/master/docs/img/space.png)
 如上三图，我们将从Value开始分析\
 可以从图一清晰地看出Value的实现：以多个类型的值为基础，后面跟上的是三个不同复合类型的值：ref，list（在list-like-struct类型时与list共用）与struct；同时每个Value的存储是以图中的typeUnit进行存储，这是一个结构体，定义如下：
-![](img/type.png)
+![](https://github.com/PowerAngelXD/YoLang/tree/master/docs/img/type.png)
 可以看出一个typeUnit由basicType（基础类型）和compType（复合类型）组成\
 \
 下面来看图二，这个就是在Yolang中Scope的设计实现，是由多个Value组成的`std::vector`，同时在外部还有一个类型为`std::vector<std::string>`的标识符表，这个东西是从当前scope中获得对应的Value的必要的东西，当然，如果你对一个标识符使用了delete，那么标识符及其对应的Value都会被一同删除\
 \
 图三是Yolang中Space的实现，Space是由多个Scope组成的结构，每一个Space都必定有一个名为“global”的Scope（当然在Yolang中，一般只有一个Space）；deepCount则是控制当前Scope的深度，当有一个新的Scope被创建，deepCount会自增1，当有一个Scope被删除（只能删除位于`scopePool[scopePool.size() - 1]`的scope）deepCount会自减1，如下示意图可以很好的说明它的工作原理：
-![](img/space_creates_deletes.png)\
+![](https://github.com/PowerAngelXD/YoLang/tree/master/docs/img/space_creates_deletes.png)\
 \
 \
 下面，我们将讲一下Yolang中的作用域\
